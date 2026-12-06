@@ -306,7 +306,7 @@
       case "name_entry_style_state_score":
         style = cleanStyle(after
           .replace(/^#?\d+\s+/, "")
-          .replace(/\s+(?:VIC|NSW|QLD|SA|WA|TAS|ACT|NT)\s+\d+(?:\.\d+)?\*?\s*$/i, ""));
+          .replace(/\s+[A-Z]{2,3}\s+\d+(?:\.\d+)?\*?\s*$/i, ""));
         break;
       case "place_name_club_heading_style":
         var rowWithoutPlace = line.replace(/^=?\d+(?:st|nd|rd|th)?\*?\s+/i, "");
@@ -357,7 +357,7 @@
     if (layout === "style_entry_name_club_score") return /^\d+(?:\.\d+)?\s+/.test(raw);
     if (/^(?:entry|service)_/.test(layout)) return /^\d+\s+/.test(raw);
     if (layout === "name_entry_style_state_score") {
-      return /\s\d+\s+.+\s(?:VIC|NSW|QLD|SA|WA|TAS|ACT|NT)\s+\d+(?:\.\d+)?\*?\s*$/i.test(raw);
+      return /\s\d+\s+.+\s[A-Z]{2,3}\s+\d+(?:\.\d+)?\*?\s*$/i.test(raw);
     }
     return /^(?:=?\d+|1st|2nd|3rd)\b/i.test(raw);
   }
